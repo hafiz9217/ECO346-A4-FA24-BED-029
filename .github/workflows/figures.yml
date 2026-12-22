@@ -1,0 +1,20 @@
+name: figures
+on:
+  push:
+    paths: ['code/**', '.github/workflows/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --break-system-packages geopandas matplotlib mapclassify
+      - run: python3 code/analysis.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add figures
+          git commit -m 'Build figures'
+          git pull --rebase -X theirs
+          git push
